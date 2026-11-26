@@ -4,6 +4,7 @@ import { FaHospitalUser } from "react-icons/fa";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import Swal from "sweetalert2";
 import useAuth from "../../hooks/useAuth";
+import ThemeToggle from "../common/ThemeToggle";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -54,6 +55,7 @@ const Navbar = () => {
         <nav className="nav-links desktop-menu">{links}</nav>
 
         <div className="nav-actions desktop-actions">
+          <ThemeToggle />
           {user ? (
             <>
               <div className="user-mini">
@@ -89,12 +91,15 @@ const Navbar = () => {
           )}
         </div>
 
-        <button
-          className="mobile-menu-btn"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <HiX /> : <HiMenuAlt3 />}
-        </button>
+        <div className="mobile-nav-controls">
+          <ThemeToggle className="mobile-nav-toggle" />
+          <button
+            className="mobile-menu-btn"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <HiX /> : <HiMenuAlt3 />}
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
@@ -102,6 +107,10 @@ const Navbar = () => {
           <nav>{links}</nav>
 
           <div className="mobile-actions">
+            <div className="mobile-theme-row">
+              <span className="mobile-theme-label">Theme Mode</span>
+              <ThemeToggle showLabel={true} />
+            </div>
             {user ? (
               <>
                 <div className="user-mini mobile-user-mini">

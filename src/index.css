@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @import "./styles/base.css" layer(base);
 @import "./styles/navbar.css" layer(components);
 @import "./styles/public.css" layer(components);

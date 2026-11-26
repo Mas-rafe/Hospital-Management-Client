@@ -102,10 +102,20 @@
   display: none;
 }
 
+.mobile-nav-controls {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .desktop-menu,
   .desktop-actions {
     display: none;
+  }
+
+  .mobile-nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .mobile-menu-btn {
@@ -122,6 +132,22 @@
     background: white;
     padding: 18px 4%;
     border-top: 1px solid #e2e8f0;
+  }
+
+  .mobile-theme-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .mobile-theme-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
 
   .mobile-menu nav {
@@ -157,4 +183,77 @@
   .logo {
     font-size: 20px;
   }
+}
+
+/* ========================================================
+   Dark Mode Overrides for Navbar
+   ======================================================== */
+.dark .navbar,
+[data-theme="dark"] .navbar {
+  background: #131b2e;
+  border-bottom: 1px solid #1e293b;
+}
+
+.dark .logo,
+[data-theme="dark"] .logo {
+  color: #14b8a6;
+}
+
+.dark .nav-links a,
+[data-theme="dark"] .nav-links a {
+  color: #cbd5e1;
+}
+
+.dark .nav-links a:hover,
+.dark .nav-links a.active,
+[data-theme="dark"] .nav-links a:hover,
+[data-theme="dark"] .nav-links a.active {
+  color: #14b8a6;
+}
+
+.dark .user-mini,
+[data-theme="dark"] .user-mini {
+  background: #0b0f19;
+  border-color: #1e293b;
+}
+
+.dark .user-mini p,
+[data-theme="dark"] .user-mini p {
+  color: #f8fafc;
+}
+
+.dark .user-mini small,
+[data-theme="dark"] .user-mini small {
+  color: #94a3b8;
+}
+
+.dark .mobile-menu-btn,
+[data-theme="dark"] .mobile-menu-btn {
+  color: #14b8a6;
+}
+
+.dark .mobile-menu,
+[data-theme="dark"] .mobile-menu {
+  background: #131b2e;
+  border-top: 1px solid #1e293b;
+}
+
+.dark .mobile-menu nav a,
+[data-theme="dark"] .mobile-menu nav a {
+  color: #cbd5e1;
+}
+
+.dark .mobile-menu nav a.active,
+[data-theme="dark"] .mobile-menu nav a.active {
+  color: #14b8a6;
+}
+
+.dark .mobile-theme-row,
+[data-theme="dark"] .mobile-theme-row {
+  border-bottom-color: #1e293b;
+}
+
+.dark .mobile-theme-label,
+[data-theme="dark"] .mobile-theme-label {
+  color: #94a3b8;
 }

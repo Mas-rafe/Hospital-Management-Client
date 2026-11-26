@@ -7,6 +7,7 @@ import useAuth from "../../hooks/useAuth";
 const Login = () => {
   const navigate = useNavigate();
   const { saveAuthData } = useAuth();
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -19,7 +20,7 @@ const Login = () => {
     };
 
     try {
-      const res = await axios.post("https://hospital-management-server-08o3.onrender.com/login", loginInfo);
+      const res = await axios.post(`${API_URL}/login`, loginInfo);
 
       if (res.data.success) {
         saveAuthData(res.data);
@@ -46,7 +47,7 @@ const Login = () => {
 
   const handleGoogleLogin = async (credentialResponse) => {
     try {
-      const res = await axios.post("https://hospital-management-server-08o3.onrender.com/google-login", {
+      const res = await axios.post(`${API_URL}/google-login`, {
         credential: credentialResponse.credential,
         mode: "login",
       });

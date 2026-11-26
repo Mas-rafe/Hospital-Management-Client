@@ -1,3 +1,23 @@
+/* ========================================================
+   Floating micro-animations for Hero Visuals
+   ======================================================== */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 5s ease-in-out 2.5s infinite;
+}
+
 /* Hero */
 .hero {
   width: min(1180px, 92%);
@@ -178,4 +198,82 @@
   .info-box {
     padding: 22px;
   }
+}
+
+/* ========================================================
+   Dark Mode Overrides for Public Pages
+   ======================================================== */
+.dark .hero-content,
+[data-theme="dark"] .hero-content {
+  background: linear-gradient(135deg, #0e2a33, #091a24);
+  border-color: #115e59;
+}
+
+.dark .badge,
+[data-theme="dark"] .badge {
+  background: #115e59;
+  color: #ccfbf1;
+}
+
+.dark .hero h1,
+[data-theme="dark"] .hero h1 {
+  color: #f8fafc;
+}
+
+.dark .hero p,
+[data-theme="dark"] .hero p {
+  color: #cbd5e1;
+}
+
+.dark .hero-card,
+.dark .feature-card,
+.dark .basic-card,
+.dark .info-box,
+[data-theme="dark"] .hero-card,
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .basic-card,
+[data-theme="dark"] .info-box {
+  background: #131b2e;
+  border-color: #1e293b;
+  color: #f8fafc;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.dark .hero-card h3,
+.dark .feature-card h3,
+.dark .basic-card h3,
+.dark .info-box h3,
+[data-theme="dark"] .hero-card h3,
+[data-theme="dark"] .feature-card h3,
+[data-theme="dark"] .basic-card h3,
+[data-theme="dark"] .info-box h3 {
+  color: #14b8a6;
+}
+
+.dark .hero-card ul,
+.dark .feature-card p,
+.dark .basic-card p,
+.dark .info-box p,
+.dark .section-heading p,
+.dark .page-section p,
+[data-theme="dark"] .hero-card ul,
+[data-theme="dark"] .feature-card p,
+[data-theme="dark"] .basic-card p,
+[data-theme="dark"] .info-box p,
+[data-theme="dark"] .section-heading p,
+[data-theme="dark"] .page-section p {
+  color: #94a3b8;
+}
+
+.dark .section-heading h2,
+.dark .page-section h1,
+[data-theme="dark"] .section-heading h2,
+[data-theme="dark"] .page-section h1 {
+  color: #f8fafc;
+}
+
+.dark .footer,
+[data-theme="dark"] .footer {
+  background: #070b12;
+  border-top: 1px solid #1e293b;
 }
